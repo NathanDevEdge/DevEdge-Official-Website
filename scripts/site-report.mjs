@@ -161,11 +161,27 @@ async function ga4(token, r) {
           orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
           limit: 500,
         },
+        {
+          // Enquiry form drop-off: form_stop_<field> (left without sending) and
+          // form_invalid_<field> (pressed Send, field was flagged). The field is in the event name.
+          dateRanges: cur,
+          dimensions: [{ name: "eventName" }],
+          metrics: [{ name: "eventCount" }],
+          dimensionFilter: {
+            orGroup: {
+              expressions: ["form_stop_", "form_invalid_"].map((value) => ({
+                filter: { fieldName: "eventName", stringFilter: { matchType: "BEGINS_WITH", value } },
+              })),
+            },
+          },
+          orderBys: [{ metric: { metricName: "eventCount" }, desc: true }],
+          limit: 20,
+        },
       ],
     }),
   ]);
   const [totals, events, pages, channels, ctaPages] = a.reports;
-  const [cities, leadSources, titles] = b.reports;
+  const [cities, leadSources, titles, formFields] = b.reports;
 
   // With two date ranges GA adds a "dateRange" dimension at the end of each row
   const split = (report, nDims = 0) => {
@@ -199,6 +215,8 @@ async function ga4(token, r) {
     ctaPages: rows(ctaPages),
     cities: rows(cities),
     leadSources: rows(leadSources),
+    formStops: rows(formFields).filter(([n]) => n.startsWith("form_stop_")).map(([n, c]) => [n.slice(10), c]),
+    formInvalid: rows(formFields).filter(([n]) => n.startsWith("form_invalid_")).map(([n, c]) => [n.slice(13), c]),
   };
 }
 
@@ -297,6 +315,19 @@ const pathOf = (u) => {
   }
 };
 
+// Enquiry form fields, in the order they appear
+const FORM_FIELDS = {
+  name: "Name",
+  email: "Email",
+  phone: "Phone",
+  services: "What do you need help with?",
+  message: "Project details",
+  send: "Pressed Send (then left)",
+  unknown: "Before picking a field",
+};
+const fieldLabel = (f) => FORM_FIELDS[f] ?? f;
+const byFormOrder = (a, b) => Object.keys(FORM_FIELDS).indexOf(a[0]) - Object.keys(FORM_FIELDS).indexOf(b[0]);
+
 function render(r, g, s) {
   const T = g.totals;
   const E = g.events;
@@ -337,6 +368,8 @@ function render(r, g, s) {
     ],
   )}
   <div style="font-size:12px;color:${C.brown}">Enquiries per session: ${pct(leadRate)}.</div>
+  ${g.formStops.length ? table(["Left the form without sending, last in", "People"], [...g.formStops].sort(byFormOrder).map(([f, c]) => [esc(fieldLabel(f)), n0(c)])) : ""}
+  ${g.formInvalid.length ? table(["Pressed Send, but this field was flagged", "Times"], [...g.formInvalid].sort(byFormOrder).map(([f, c]) => [esc(fieldLabel(f)), n0(c)])) : ""}
   ${g.leadSources.length ? table(["Enquiries came from", "Enquiries"], g.leadSources.map(([src, c]) => [esc(src), n0(c)])) : ""}
   ${g.ctaPages.length ? table(["Pages where the button was clicked", "Clicks"], g.ctaPages.map(([p, c]) => [pageCell(p), n0(c)])) : ""}
 

@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { SyntheticEvent } from "react";
 import { useForm } from "react-hook-form";
 import type { FieldErrors, Resolver } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -34,11 +35,53 @@ export default function ContactForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const started = useRef(false);
 
+  // Where people stop: we remember only WHICH field they were last in (never what they typed),
+  // and if they leave without sending, send form_stop_<field>. The field is in the event name
+  // so the weekly report can read it without a GA4 custom dimension.
+  const lastField = useRef<string>("");
+  const finished = useRef(false); // sent, or the stop was already recorded
+
+  const fieldOf = (target: EventTarget) => {
+    const el = target as HTMLElement;
+    return el.closest<HTMLElement>("[data-field]")?.dataset.field ?? (el as HTMLInputElement).name ?? "";
+  };
+
+  // Clicks count too: Safari doesn't focus buttons (the service chips, Send) when clicked
+  const noteField = (e: SyntheticEvent) => {
+    const f = fieldOf(e.target);
+    if (f) lastField.current = f;
+  };
+
   // form_start: first time someone focuses a field
-  const onFirstFocus = () => {
+  const onFocus = (e: SyntheticEvent) => {
+    noteField(e);
     if (started.current) return;
     started.current = true;
     trackEvent("form_start", { form: "contact", form_location: location });
+  };
+
+  useEffect(() => {
+    const recordStop = () => {
+      if (!started.current || finished.current) return;
+      finished.current = true;
+      trackEvent(`form_stop_${lastField.current || "unknown"}`, {
+        form: "contact",
+        form_location: location,
+        transport_type: "beacon",
+      });
+    };
+    // Closing the tab or leaving the site; closing the popup or moving to another page unmounts
+    window.addEventListener("pagehide", recordStop);
+    return () => {
+      window.removeEventListener("pagehide", recordStop);
+      recordStop();
+    };
+  }, [location]);
+
+  // Pressed Send but some fields were flagged: one event per flagged field
+  const onInvalid = (errors: FieldErrors<FormValues>) => {
+    lastField.current = "send";
+    for (const f of Object.keys(errors)) trackEvent(`form_invalid_${f}`, { form: "contact", form_location: location });
   };
 
   const form = useForm<FormValues>({
@@ -61,6 +104,7 @@ export default function ContactForm({
         }),
       });
       if (!response.ok) throw new Error("Failed to send message");
+      finished.current = true;
       trackEvent("generate_lead", { form: "contact", form_location: location, service: data.services.join(", ") });
       toast.success("Message sent!", {
         description: "We'll get back to you within 24 hours.",
@@ -82,7 +126,7 @@ export default function ContactForm({
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} onFocus={onFirstFocus} className="space-y-5">
+      <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} onFocus={onFocus} onClick={noteField} className="space-y-5">
 
         {/* Name */}
         <FormField
@@ -163,7 +207,7 @@ export default function ContactForm({
                 What do you need help with?
               </FormLabel>
               <FormControl>
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Services">
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Services" data-field="services">
                   {serviceOptions.map((option) => {
                     const selected = field.value.includes(option);
                     return (
@@ -218,6 +262,7 @@ export default function ContactForm({
         {/* Submit */}
         <button
           type="submit"
+          data-field="send"
           disabled={isSubmitting}
           className="w-full h-12 bg-[#C97B3A] hover:bg-[#b8692e] text-[#1A1008] font-semibold text-[15px] flex items-center justify-center gap-2 transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed mt-2"
         >
