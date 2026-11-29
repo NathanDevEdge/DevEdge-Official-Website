@@ -14,6 +14,7 @@ type Project = {
     description: string;
     features: string[];
     image?: { src: string; alt: string; url: string; width: number; height: number };
+    caseStudy?: string;
 };
 const projects = projectsData as Project[];
 
@@ -146,6 +147,11 @@ export default function ProjectsPage() {
                                             </ul>
                                         </div>
                                     </div>
+                                    {project.caseStudy && (
+                                        <Link href={project.caseStudy} className="mt-6 inline-block font-mono text-[12px] tracking-[0.18em] uppercase text-primary hover:text-primary/80">
+                                            Read the before and after →
+                                        </Link>
+                                    )}
                                 </m.div>
                                 {project.image && (
                                     <m.figure

@@ -6,7 +6,7 @@ const FEATURED = [
         client: "DeckMate",
         what: "Website, deck calculator & Zoho CRM",
         line: "A website with a built-in deck calculator that gives customers accurate quotes fast, connected to Zoho CRM so every lead lands in the sales pipeline.",
-        href: "/projects",
+        href: "/insights/deckmate-before-and-after",
     },
     {
         client: "Tradeflow",

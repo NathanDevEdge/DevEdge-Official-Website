@@ -1,9 +1,8 @@
 ---
 title: "DeckMate, Before and After: Rebuilding a Decking Website Around Its Calculator"
 description: "How we rebuilt DeckMate's website around its deck calculator, and the problems behind turning a rough sketch into a take-off, a quote and an order."
-date: 2026-11-25
+date: 2026-11-30
 category: Websites
-draft: true
 beforeAfter:
   before:
     items:
@@ -47,6 +46,8 @@ The original DeckMate site was dark and photo-led, with a bold "The perfect deck
 
 The calculator was where it showed its age. It opened as a separate tool that didn't look like the rest of the site. You could only change a shape by dragging its handles, with nowhere to simply type "3.6 metres", and an L-shaped deck meant adding corners and dragging them into place by eye. It worked, but it asked a lot of someone standing in their backyard with a tape measure.
 
+{{before-after}}
+
 ## After: draw your deck and we'll count every board
 
 ![The new DeckMate homepage: draw your deck and we'll count every board for you](/images/work/deckmate-home.webp)
@@ -59,6 +60,8 @@ The new [deckmate.au](https://deckmate.au) is built around one job: getting some
 - **Type the sides, or drag them.** Tap any side and type its length; the drawing follows.
 - **Read the take-off.** Deck area, boards, clip boxes, joists, bearers and screws, updated as you go.
 - **Pick a range and send it.** WoodEvo HOME, WoodEvo ADVANCED or Millboard, explained in plain English, and no account needed. DeckMate checks every take-off and sends a written quote, usually within 1 to 2 business days.
+
+{{flow}}
 
 ## Why the deck calculator was hard to build
 
