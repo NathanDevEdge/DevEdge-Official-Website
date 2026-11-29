@@ -40,7 +40,7 @@ Almost every business we work with started on spreadsheets, and that's the right
 
 ## CRM or ERP: what's the difference?
 
-A **CRM** (customer relationship management) system looks after the front of the business: leads, customers, quotes, follow-ups and your sales pipeline. An **ERP** (enterprise resource planning) system runs the back: stock, purchasing, orders, fulfilment and finance. Plenty of small businesses need a bit of both, and platforms like Zoho, HubSpot, Xero and NetSuite cover different parts of that picture.
+A **CRM** (customer relationship management) system looks after the front of the business: leads, customers, quotes, follow-ups and your sales pipeline. An **ERP** (enterprise resource planning) system runs the back: stock, purchasing, orders, fulfilment and finance. Plenty of small businesses need a bit of both, and platforms like Zoho, HubSpot, Xero and NetSuite cover different parts of that picture. We go through how to tell which one you need first in [CRM vs ERP vs Spreadsheets](/insights/crm-vs-erp).
 
 When none of them fit how you work, a custom system can. That's exactly why we built [Tradeflow](/products/tradeflow): small suppliers kept telling us they were stuck between spreadsheets and enterprise software.
 

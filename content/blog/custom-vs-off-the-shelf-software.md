@@ -20,7 +20,7 @@ If your processes are standard for your industry, your team is small and the too
 
 ## The middle option most businesses miss
 
-It's rarely a straight choice between "buy" and "build". Platforms like Zoho, HubSpot, Xero and NetSuite can be configured, extended and connected far beyond what most businesses use them for. Custom fields, automations and integrations often close the gap for a fraction of the effort of a full build. That's a big part of our [CRM & ERP Systems](/services/crm-erp-systems) work.
+It's rarely a straight choice between "buy" and "build". Platforms like Zoho, HubSpot, Xero and NetSuite can be configured, extended and connected far beyond what most businesses use them for. Custom fields, automations and integrations often close the gap for a fraction of the effort of a full build. That's a big part of our [CRM & ERP Systems](/services/crm-erp-systems) work. (Not sure whether you need a CRM, an ERP or both? Start with [CRM vs ERP vs Spreadsheets](/insights/crm-vs-erp).)
 
 ## When to build custom
 
