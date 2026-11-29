@@ -45,7 +45,7 @@ The original DeckMate site was dark and photo-led, with a bold "The perfect deck
 
 ![The old DeckMate calculator: a separate tool with shapes drawn on a grid](/images/work/deckmate-before-calculator.webp)
 
-The calculator was where it showed its age. It opened as a separate tool that didn't look like the rest of the site. You could only change a shape by dragging its handles, with nowhere to simply type "3.6 metres", and an L-shaped deck had to be built from two rectangles. It worked, but it asked a lot of someone standing in their backyard with a tape measure.
+The calculator was where it showed its age. It opened as a separate tool that didn't look like the rest of the site. You could only change a shape by dragging its handles, with nowhere to simply type "3.6 metres", and an L-shaped deck meant adding corners and dragging them into place by eye. It worked, but it asked a lot of someone standing in their backyard with a tape measure.
 
 ## After: draw your deck and we'll count every board
 
@@ -72,12 +72,12 @@ On paper, a deck calculator is simple maths: work out the area and divide by wha
 
 **Turning a drawing into real stock items.** Boards are only part of the take-off. The clips and screws depend on the board range, whether the frame is timber or steel, and the bushfire (BAL) rating. Each rule points at a real item in DeckMate's Zoho stock, matched by ID, then SKU, then name, and where it matters, it must be the same colour as the boards. Where DeckMate hasn't confirmed a quantity yet, the quote says "Check quantity" instead of quietly guessing.
 
-**Making it work with a thumb.** Most people measure a deck standing on the lawn, so the calculator had to work on a phone first: shapes that start in sensible places, a starting zoom that fits a small screen, and corners big enough to grab. Folding the separate desktop and mobile calculators into one, inside the site, also removed around 1,300 lines of duplicated code.
+**Making it work with a thumb.** Most people measure a deck standing on the lawn, so the calculator had to work on a phone first: shapes that start in sensible places and a starting zoom that fits a small screen. Folding the separate desktop and mobile calculators into one, inside the site, also removed around 1,300 lines of duplicated code.
 
 **From a drawing to an order, without double handling.** Installers can draw a job in the same calculator and send the drawing straight to their quote. They add their margin, prices are refreshed from Zoho, and the quote moves from draft to sent, accepted and ordered. An ordered quote is locked, it can only be ordered once, and it's only marked as sent once the email has actually gone out.
 
 ## What changed
 
-The old site brought in enquiries. The new one does more of the quoting before anyone picks up the phone. A customer can measure their deck, see the take-off and ask for a quote in about five minutes, and DeckMate now measures how many people start the calculator, finish it and send a quote, so it's clear where people drop off.
+The old site brought in enquiries. The new one does more of the quoting before anyone picks up the phone. A customer can measure their deck, see the take-off and ask for a quote in one sitting, and DeckMate now measures how many people start the calculator, finish it and send a quote, so it's clear where people drop off.
 
 If your business quotes from measurements, a calculator like this can do the first half of the job before the customer even calls. That's the kind of thing we build: see our [Web & Mobile Apps](/services/web-and-mobile-apps) work, or try our own free [decking calculator](/tools/decking-calculator).
