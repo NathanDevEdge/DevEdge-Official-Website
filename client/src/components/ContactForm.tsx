@@ -21,6 +21,24 @@ const resolver: Resolver<FormValues> = async (values) => {
   return Object.keys(errors).length ? { values: {}, errors } : { values, errors: {} };
 };
 
+/**
+ * Which fields had something in them when the visitor left, as a short code for the event
+ * name. Only presence and rough length, never the text: n = name, e = valid email,
+ * x = email started but not valid, p = phone, s = picked a service, m1/m2/m3 = project
+ * details under 20 characters / under 100 / 100 or more, 0 = nothing filled in.
+ */
+function filledCode(v: FormValues) {
+  const msg = v.message.trim().length;
+  const code = [
+    v.name.trim() ? "n" : "",
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email) ? "e" : v.email.trim() ? "x" : "",
+    v.phone?.trim() ? "p" : "",
+    v.services.length ? "s" : "",
+    msg ? (msg < 20 ? "m1" : msg < 100 ? "m2" : "m3") : "",
+  ].join("");
+  return code || "0";
+}
+
 const serviceOptions = [...SERVICES.map((s) => s.name), "Not sure yet"];
 
 /** The enquiry form, used in the contact modal and on /contact */
@@ -36,8 +54,8 @@ export default function ContactForm({
   const started = useRef(false);
 
   // Where people stop: we remember only WHICH field they were last in (never what they typed),
-  // and if they leave without sending, send form_stop_<field>. The field is in the event name
-  // so the weekly report can read it without a GA4 custom dimension.
+  // and if they leave without sending, send form_stop_<field>_<filledCode>. Both are in the
+  // event name so the weekly report can read them without a GA4 custom dimension.
   const lastField = useRef<string>("");
   const finished = useRef(false); // sent, or the stop was already recorded
 
@@ -60,11 +78,23 @@ export default function ContactForm({
     trackEvent("form_start", { form: "contact", form_location: location });
   };
 
+
+  // Pressed Send but some fields were flagged: one event per flagged field
+  const onInvalid = (errors: FieldErrors<FormValues>) => {
+    lastField.current = "send";
+    for (const f of Object.keys(errors)) trackEvent(`form_invalid_${f}`, { form: "contact", form_location: location });
+  };
+
+  const form = useForm<FormValues>({
+    resolver,
+    defaultValues: { name: "", email: "", phone: "", services: [], message: "" },
+  });
+
   useEffect(() => {
     const recordStop = () => {
       if (!started.current || finished.current) return;
       finished.current = true;
-      trackEvent(`form_stop_${lastField.current || "unknown"}`, {
+      trackEvent(`form_stop_${lastField.current || "unknown"}_${filledCode(form.getValues())}`, {
         form: "contact",
         form_location: location,
         transport_type: "beacon",
@@ -77,17 +107,6 @@ export default function ContactForm({
       recordStop();
     };
   }, [location]);
-
-  // Pressed Send but some fields were flagged: one event per flagged field
-  const onInvalid = (errors: FieldErrors<FormValues>) => {
-    lastField.current = "send";
-    for (const f of Object.keys(errors)) trackEvent(`form_invalid_${f}`, { form: "contact", form_location: location });
-  };
-
-  const form = useForm<FormValues>({
-    resolver,
-    defaultValues: { name: "", email: "", phone: "", services: [], message: "" },
-  });
 
   async function onSubmit(data: FormValues) {
     setIsSubmitting(true);

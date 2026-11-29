@@ -326,6 +326,17 @@ const FORM_FIELDS = {
   unknown: "Before picking a field",
 };
 const fieldLabel = (f) => FORM_FIELDS[f] ?? f;
+// form_stop_<field>_<code>: the code says which fields had something in them (never the text)
+const FILLED = { n: "name", e: "email", x: "half an email", p: "phone", s: "service picked" };
+const MESSAGE = { m1: "a few words of project details", m2: "a sentence or two of project details", m3: "a paragraph of project details" };
+function filledLabel(code = "") {
+  if (!code || code === "0") return "Nothing yet";
+  const parts = [];
+  for (const [k, label] of Object.entries(FILLED)) if (code.includes(k)) parts.push(label);
+  const m = code.match(/m[123]/);
+  if (m) parts.push(MESSAGE[m[0]]);
+  return parts.join(", ").replace(/^./, (c) => c.toUpperCase());
+}
 const byFormOrder = (a, b) => Object.keys(FORM_FIELDS).indexOf(a[0]) - Object.keys(FORM_FIELDS).indexOf(b[0]);
 
 function render(r, g, s) {
@@ -368,7 +379,7 @@ function render(r, g, s) {
     ],
   )}
   <div style="font-size:12px;color:${C.brown}">Enquiries per session: ${pct(leadRate)}.</div>
-  ${g.formStops.length ? table(["Left the form without sending, last in", "People"], [...g.formStops].sort(byFormOrder).map(([f, c]) => [esc(fieldLabel(f)), n0(c)])) : ""}
+  ${g.formStops.length ? table(["Left the form without sending, last in", "What they had filled in", "People"], g.formStops.map(([key, c]) => { const [f, code] = key.split("_"); return [f, code, c]; }).sort(byFormOrder).map(([f, code, c]) => [esc(fieldLabel(f)), esc(filledLabel(code)), n0(c)])) : ""}
   ${g.formInvalid.length ? table(["Pressed Send, but this field was flagged", "Times"], [...g.formInvalid].sort(byFormOrder).map(([f, c]) => [esc(fieldLabel(f)), n0(c)])) : ""}
   ${g.leadSources.length ? table(["Enquiries came from", "Enquiries"], g.leadSources.map(([src, c]) => [esc(src), n0(c)])) : ""}
   ${g.ctaPages.length ? table(["Pages where the button was clicked", "Clicks"], g.ctaPages.map(([p, c]) => [pageCell(p), n0(c)])) : ""}
