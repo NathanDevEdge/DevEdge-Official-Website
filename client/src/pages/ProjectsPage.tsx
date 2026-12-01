@@ -60,7 +60,7 @@ export default function ProjectsPage() {
             <Navigation />
 
             {/* Hero */}
-            <section className="relative bg-background overflow-hidden pt-32 pb-20 min-h-[55vh] flex items-end">
+            <section className="relative bg-background overflow-hidden pt-28 md:pt-32 pb-12 md:pb-20 md:min-h-[55vh] flex items-end">
                 <BgDecorations />
                 <div className="container relative z-10">
                     <m.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }}>
@@ -177,7 +177,7 @@ export default function ProjectsPage() {
             </section>
 
             {/* Dark CTA */}
-            <section className="relative bg-[#1A1008] overflow-hidden py-24">
+            <section className="relative bg-[#1A1008] overflow-hidden py-12 md:py-24">
                 <div className="absolute inset-0 pointer-events-none">
                     <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[#C97B3A]/8 blur-[120px] rounded-full" />
                 </div>

@@ -21,7 +21,7 @@ export default function LegalPage({
       <SEO title={`${title} | DevEdge`} description={description} url={`https://devedge.com.au${path}`} />
       <Navigation />
 
-      <main className="container max-w-3xl pt-40 pb-24">
+      <main className="container max-w-3xl pt-28 md:pt-40 pb-12 md:pb-24">
         <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.24em] uppercase text-muted-foreground">
           <span className="w-8 h-px bg-primary" />
           Last updated {updated}

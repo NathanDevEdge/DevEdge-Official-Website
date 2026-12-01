@@ -74,7 +74,7 @@ export default function Navigation() {
 
           {/* Mobile toggle */}
           <button
-            className="md:hidden text-foreground p-1"
+            className="md:hidden text-foreground p-3 -mr-3"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
             aria-expanded={isMobileMenuOpen}

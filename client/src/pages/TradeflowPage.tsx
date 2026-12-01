@@ -74,7 +74,7 @@ export default function TradeflowPage() {
                 </div>
             </PageHero>
 
-            <section className="bg-[#1A1008] py-24">
+            <section className="bg-[#1A1008] py-12 md:py-24">
                 <div className="container">
                     <FadeUp>
                         <Eyebrow light>What it does</Eyebrow>
@@ -93,7 +93,7 @@ export default function TradeflowPage() {
                 </div>
             </section>
 
-            <section className="container py-24">
+            <section className="container py-12 md:py-24">
                 <FadeUp className="grid lg:grid-cols-2 gap-16">
                     <div>
                         <Eyebrow>Who it's for</Eyebrow>

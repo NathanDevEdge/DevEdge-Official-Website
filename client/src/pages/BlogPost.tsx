@@ -74,7 +74,7 @@ function BlogIndex() {
             <Navigation />
 
             {/* Hero */}
-            <section className="relative bg-background overflow-hidden pt-32 pb-16 min-h-[50vh] flex items-end">
+            <section className="relative bg-background overflow-hidden pt-28 md:pt-32 pb-16 md:min-h-[50vh] flex items-end">
                 <BgDecorations />
                 <div className="container relative z-10">
                     <m.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }}>
@@ -208,7 +208,7 @@ export default function BlogPost() {
             <Navigation />
 
             {/* Hero */}
-            <section className="relative bg-background overflow-hidden pt-32 pb-0">
+            <section className="relative bg-background overflow-hidden pt-28 md:pt-32 pb-0">
                 <BgDecorations />
                 <div className="container relative z-10 pb-16">
                     <m.div
@@ -315,7 +315,7 @@ export default function BlogPost() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.3, ease }}
-                    className="border-t border-[#D4B896] mt-20 pt-16 text-center pb-20"
+                    className="border-t border-[#D4B896] mt-12 md:mt-20 pt-16 text-center pb-12 md:pb-20"
                 >
                     <span className="font-mono text-[11px] text-primary tracking-[0.18em] uppercase inline-flex items-center gap-3 justify-center mb-6">
                         <span className="w-8 h-px bg-primary inline-block" />

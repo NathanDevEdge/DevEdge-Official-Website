@@ -58,8 +58,8 @@ export default function ServicePage() {
             </PageHero>
 
             {/* ── Intro + sound familiar ─────────────────────────────── */}
-            <section className="container py-20">
-                <FadeUp className="grid lg:grid-cols-[3fr_2fr] gap-16 items-start">
+            <section className="container py-12 md:py-20">
+                <FadeUp className="grid lg:grid-cols-[3fr_2fr] gap-8 md:gap-16 items-start">
                     <div className="space-y-6">
                         {service.intro.map((p) => (
                             <p key={p.slice(0, 24)} className="text-foreground/85 text-[18px] leading-[1.7]">
@@ -70,7 +70,7 @@ export default function ServicePage() {
                             Based in Melbourne CBD, working with businesses across Melbourne, Victoria and the rest of Australia.
                         </p>
                     </div>
-                    <div className="bg-[#EDD9C0] border-l-2 border-[#C97B3A] p-8">
+                    <div className="bg-[#EDD9C0] border-l-2 border-[#C97B3A] p-6 md:p-8">
                         <Eyebrow className="mb-5">Sound familiar?</Eyebrow>
                         <ul className="space-y-4">
                             {service.signs.map((sign) => (
@@ -85,16 +85,16 @@ export default function ServicePage() {
             </section>
 
             {/* ── What we do ────────────────────────────────────────── */}
-            <section className="bg-[#1A1008] py-24">
+            <section className="bg-[#1A1008] py-12 md:py-24">
                 <div className="container">
                     <FadeUp>
                         <Eyebrow light>What we do</Eyebrow>
-                        <SectionHeading light className="mt-5 mb-14 max-w-2xl">
+                        <SectionHeading light className="mt-5 mb-8 md:mb-14 max-w-2xl">
                             Everything it takes, handled by one team.
                         </SectionHeading>
-                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#2E1F0F] border border-[#2E1F0F]">
+                        <div className="swipe-row md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-px md:bg-[#2E1F0F] md:border md:border-[#2E1F0F]">
                             {service.deliverables.map((d, i) => (
-                                <div key={d.title} className="bg-[#1A1008] p-8">
+                                <div key={d.title} className="bg-[#1A1008] p-6 md:p-8 border border-[#2E1F0F] md:border-0">
                                     <span className="font-mono text-[11px] text-[#664422] tracking-widest">{String(i + 1).padStart(2, "0")}</span>
                                     <h3 className="mt-3 font-display font-black text-[24px] text-[#F5E6D5] tracking-tight">{d.title}</h3>
                                     <p className="mt-3 text-[15px] leading-[1.7] text-[#A89070]">{d.body}</p>
@@ -107,11 +107,11 @@ export default function ServicePage() {
 
             {/* ── Proof ─────────────────────────────────────────────── */}
             {service.proof && service.proof.length > 0 && (
-                <section className="container py-24">
+                <section className="container py-12 md:py-24">
                     <FadeUp>
                         <Eyebrow>Recent work</Eyebrow>
-                        <SectionHeading className="mt-5 mb-12">Proof, not promises.</SectionHeading>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <SectionHeading className="mt-5 mb-8 md:mb-12">Proof, not promises.</SectionHeading>
+                        <div className="swipe-row md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6">
                             {service.proof.map((p) => {
                                 const card = (
                                     <div className="h-full border border-[#D4B896] p-7 transition-colors duration-150 hover:border-primary">
@@ -136,12 +136,12 @@ export default function ServicePage() {
             )}
 
             {/* ── How we work ───────────────────────────────────────── */}
-            <section className={service.proof?.length ? "bg-[#EDD9C0]/50 py-24" : "py-24"}>
+            <section className={service.proof?.length ? "bg-[#EDD9C0]/50 py-12 md:py-24" : "py-12 md:py-24"}>
                 <div className="container">
                     <FadeUp>
                         <Eyebrow>How we work</Eyebrow>
-                        <SectionHeading className="mt-5 mb-12">Simple, honest, no surprises.</SectionHeading>
-                        <div className="grid md:grid-cols-3 gap-10">
+                        <SectionHeading className="mt-5 mb-8 md:mb-12">Simple, honest, no surprises.</SectionHeading>
+                        <div className="swipe-row md:grid md:grid-cols-3 md:gap-10">
                             {HOW_WE_WORK.map((s) => (
                                 <div key={s.step} className="border-t-2 border-primary pt-6">
                                     <span className="font-mono text-[11px] text-primary tracking-widest">{s.step}</span>
@@ -155,8 +155,8 @@ export default function ServicePage() {
             </section>
 
             {/* ── FAQ ───────────────────────────────────────────────── */}
-            <section className="container py-24">
-                <FadeUp className="grid lg:grid-cols-[2fr_3fr] gap-12">
+            <section className="container py-12 md:py-24">
+                <FadeUp className="grid lg:grid-cols-[2fr_3fr] gap-6 md:gap-12">
                     <div>
                         <Eyebrow>Questions</Eyebrow>
                         <SectionHeading className="mt-5">
@@ -168,13 +168,13 @@ export default function ServicePage() {
             </section>
 
             {/* ── Works best with ───────────────────────────────────── */}
-            <section className="container pb-24">
+            <section className="container pb-12 md:pb-24">
                 <FadeUp>
                     <Eyebrow>Works best with</Eyebrow>
-                    <p className="mt-4 mb-10 text-muted-foreground text-[17px] max-w-2xl leading-[1.7]">
+                    <p className="mt-4 mb-6 md:mb-10 text-muted-foreground text-[17px] max-w-2xl leading-[1.7]">
                         Our services are built to work together, and it's the same team doing all of it. Pair {service.name.toLowerCase()} with:
                     </p>
-                    <div className="grid md:grid-cols-3 gap-6">
+                    <div className="swipe-row md:grid md:grid-cols-3 md:gap-6">
                         {related.map((r) => (
                             <Link key={r.slug} href={`/services/${r.slug}`}>
                                 <div className="group h-full bg-[#1A1008] p-7 transition-colors duration-150 hover:bg-[#2E1F0F]">

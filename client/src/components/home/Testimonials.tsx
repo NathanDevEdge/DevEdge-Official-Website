@@ -88,7 +88,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative scroll-mt-24 py-24 flex flex-col overflow-hidden"
+      className="relative scroll-mt-24 py-12 md:py-24 flex flex-col overflow-hidden"
       style={{ background: "#EDD9C0" }}
     >
       {/* Background */}
@@ -96,11 +96,11 @@ export default function Testimonials() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#C97B3A]/7 blur-[180px] rounded-full" />
       </div>
 
-      <div className="container relative z-10 flex flex-col h-full py-16">
+      <div className="container relative z-10 flex flex-col h-full md:py-16">
 
         {/* Header */}
         <m.div
-          className="mb-12"
+          className="mb-6 md:mb-12"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -151,18 +151,17 @@ export default function Testimonials() {
                   </div>
                 ) : (
                   /* Real testimonial */
-                  <div className="flex flex-col gap-8 max-w-3xl">
+                  <div className="flex flex-col gap-5 md:gap-8 max-w-3xl">
                     {/* Large ember quote mark */}
                     <span
-                      className="font-display font-black text-primary select-none leading-none"
-                      style={{ fontSize: "100px", lineHeight: 0.6 }}
+                      className="font-display font-black text-primary select-none leading-none text-[64px] md:text-[100px]"
+                      style={{ lineHeight: 0.6 }}
                       aria-hidden="true"
                     >
                       "
                     </span>
                     <blockquote
-                      className="font-display font-normal text-foreground leading-[1.4]"
-                      style={{ fontSize: "clamp(16px, 2vw, 22px)" }}
+                      className="font-sans md:font-display font-normal text-foreground leading-[1.6] md:leading-[1.4] text-[16px] md:text-[clamp(16px,2vw,22px)]"
                     >
                       {current.quote}
                     </blockquote>
@@ -176,7 +175,7 @@ export default function Testimonials() {
           </div>
 
           {/* Bottom bar — client info + navigation */}
-          <div className="flex items-end justify-between gap-6 pt-8 border-t border-[#D4B896] mt-8">
+          <div className="flex items-end justify-between gap-6 pt-6 md:pt-8 border-t border-[#D4B896] mt-6 md:mt-8">
 
             {/* Client identity */}
             <AnimatePresence mode="wait" initial={false}>
@@ -209,14 +208,14 @@ export default function Testimonials() {
               {/* Arrows */}
               <button
                 onClick={prev}
-                className="w-10 h-10 border border-[#D4B896] flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors duration-150"
+                className="w-11 h-11 md:w-10 md:h-10 border border-[#D4B896] flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors duration-150"
                 aria-label="Previous testimonial"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={next}
-                className="w-10 h-10 border border-[#D4B896] flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors duration-150"
+                className="w-11 h-11 md:w-10 md:h-10 border border-[#D4B896] flex items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors duration-150"
                 aria-label="Next testimonial"
               >
                 <ArrowRight className="w-4 h-4" />
@@ -225,7 +224,7 @@ export default function Testimonials() {
           </div>
 
           {/* Dot indicators */}
-          <div className="flex items-center gap-2 mt-5">
+          <div className="hidden md:flex items-center gap-2 mt-5">
             {testimonials.map((_, i) => (
               <button
                 key={i}

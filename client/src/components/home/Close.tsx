@@ -20,7 +20,7 @@ export default function Close() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 py-28 flex flex-col justify-between overflow-hidden bg-[#1A1008]"
+      className="relative scroll-mt-24 py-12 md:py-28 flex flex-col justify-between overflow-hidden bg-[#1A1008]"
     >
       {/* ── Background ───────────────────────────────────────── */}
       <div className="absolute inset-0 pointer-events-none">
@@ -60,13 +60,13 @@ export default function Close() {
       </div>
 
       {/* ── Main content ─────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col items-center justify-center text-center container relative z-10 py-20">
+      <div className="flex-1 flex flex-col items-center justify-center text-center container relative z-10 py-6 md:py-20">
 
         {/* Eyebrow */}
         <m.div
           {...reveal({ opacity: 0, y: 16 }, 0, 0.5)}
         >
-          <span className="font-mono text-[11px] text-primary/60 tracking-[0.18em] uppercase inline-flex items-center gap-3 mb-10">
+          <span className="font-mono text-[11px] text-primary/60 tracking-[0.18em] uppercase inline-flex items-center gap-3 mb-6 md:mb-10">
             <span className="w-8 h-px bg-primary/40 inline-block" />
             Let's Build
             <span className="w-8 h-px bg-primary/40 inline-block" />
@@ -84,7 +84,7 @@ export default function Close() {
 
         {/* Heading line 2 */}
         <m.h2
-          className="font-display font-black text-primary leading-[0.88] tracking-tight mb-10"
+          className="font-display font-black text-primary leading-[0.88] tracking-tight mb-6 md:mb-10"
           style={{ fontSize: "clamp(52px, 7vw, 96px)" }}
           {...reveal({ opacity: 0, y: 40 }, 0.16, 0.7, [0.16, 1, 0.3, 1])}
         >
@@ -93,7 +93,7 @@ export default function Close() {
 
         {/* Supporting statement — Copy: COPY_PLAN.md § 9.2 */}
         <m.p
-          className="text-[15px] text-[#A89070] max-w-sm leading-relaxed mb-12"
+          className="text-[15px] text-[#A89070] max-w-sm leading-relaxed mb-8 md:mb-12"
           {...reveal({ opacity: 0, y: 12 }, 0.28, 0.5)}
         >
           We take on a limited number of projects at a time.
@@ -119,21 +119,21 @@ export default function Close() {
 
         {/* Email / phone fallback — Copy: COPY_PLAN.md § 9.4 */}
         <m.div
-          className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-mono text-[11px] text-[#664422] tracking-widest text-center"
+          className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-mono text-[12px] md:text-[11px] text-[#A89070] md:text-[#664422] tracking-widest text-center"
           {...reveal({ opacity: 0 }, 0.52, 0.5)}
         >
           <span>alternatively email or call us at</span>
           <div className="flex items-center gap-3">
             <a
               href="mailto:info@devedge.com.au"
-              className="text-primary/60 hover:text-primary transition-colors duration-150 underline underline-offset-2"
+              className="py-2 md:py-0 text-primary md:text-primary/60 hover:text-primary transition-colors duration-150 underline underline-offset-2"
             >
               info@devedge.com.au
             </a>
             <span className="opacity-40">·</span>
             <a
               href="tel:0490214750"
-              className="text-primary/60 hover:text-primary transition-colors duration-150"
+              className="py-2 md:py-0 text-primary md:text-primary/60 hover:text-primary transition-colors duration-150"
             >
               0490 214 750
             </a>
@@ -143,7 +143,7 @@ export default function Close() {
 
       {/* ── Footer bar ───────────────────────────────────────── */}
       <m.div
-        className="relative z-10 border-t border-[#2E1F0F] px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3"
+        className="relative z-10 border-t border-[#2E1F0F] px-8 py-5 hidden md:flex flex-col sm:flex-row items-center justify-between gap-3"
         {...reveal({ opacity: 0 }, 0.45, 0.6)}
       >
         {/* Copy: COPY_PLAN.md § 9.5 */}

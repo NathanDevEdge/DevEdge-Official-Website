@@ -39,7 +39,7 @@ export default function ContactPage() {
                 tagline="Tell us what's going on: the problem, the idea, or the thing that's slowing you down. We'll come back with an honest view of what will actually work."
             />
 
-            <section className="container pb-28">
+            <section className="container pb-14 md:pb-28">
                 <FadeUp className="grid lg:grid-cols-[2fr_3fr] gap-16 items-start">
                     <div className="space-y-12">
                         <div>

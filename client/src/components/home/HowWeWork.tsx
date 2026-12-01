@@ -143,15 +143,15 @@ export default function HowWeWork() {
   return (
     <section
       id="how-we-work"
-      className="relative scroll-mt-24 py-24 flex flex-col justify-center overflow-hidden bg-background"
+      className="relative scroll-mt-24 py-12 md:py-24 flex flex-col justify-center overflow-hidden bg-background"
     >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#C97B3A]/3 blur-[180px] rounded-full" />
       </div>
 
-      <div className="container relative z-10 py-16">
-        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-16 items-start">
+      <div className="container relative z-10 md:py-16">
+        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 md:gap-16 items-start">
 
           {/* Left: heading block + CTA */}
           <m.div
@@ -179,7 +179,7 @@ export default function HowWeWork() {
                 looks like.
               </span>
             </h2>
-            <p className="text-muted-foreground text-[14px] leading-relaxed max-w-xs mb-10">
+            <p className="text-muted-foreground text-[14px] leading-relaxed max-w-xs mb-6 md:mb-10">
               Every project follows the same rigorous path from idea to live. No surprises, no
               shortcuts.
             </p>
@@ -190,6 +190,7 @@ export default function HowWeWork() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewport}
               transition={{ duration: 0.5, delay: 0.3, ease }}
+              className="hidden md:block"
             >
               <ContactModal
                 buttonText="Start the process →"
@@ -198,8 +199,21 @@ export default function HowWeWork() {
             </m.div>
           </m.div>
 
-          {/* Right: animated timeline */}
-          <div className="relative pl-8">
+          {/* Phones: the steps as a sideways swipe row, one card tall */}
+          <ol className="swipe-row md:hidden">
+            {steps.map((step) => (
+              <li key={step.number} className="border-t-2 border-primary bg-[#EDD9C0]/40 p-5">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-mono text-[12px] text-primary tracking-widest">{step.number}</span>
+                  <h3 className="font-display font-bold text-foreground text-[22px] leading-tight">{step.title}</h3>
+                </div>
+                <p className="mt-2 text-muted-foreground text-[15px] leading-relaxed">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+
+          {/* Right: animated timeline (tablet and up) */}
+          <div className="relative pl-8 hidden md:block">
             {/* SVG track + ember fill */}
             <AnimatedTimeline />
 

@@ -59,11 +59,11 @@ export default function ToolsHub() {
 
             {/* ── Newest / featured ───────────────────────────────────── */}
             {featured.length > 0 && (
-                <section className="container py-20">
+                <section className="container py-12 md:py-20">
                     <FadeUp>
                         <Eyebrow>Start here</Eyebrow>
-                        <SectionHeading className="mt-5 mb-10">The newest tools.</SectionHeading>
-                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <SectionHeading className="mt-5 mb-6 md:mb-10">The newest tools.</SectionHeading>
+                        <div className="swipe-row md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6">
                             {featured.map((t) => (
                                 <ToolCard key={t.slug} tool={t} />
                             ))}
@@ -76,21 +76,21 @@ export default function ToolsHub() {
             {TOOL_CATEGORIES.map((c) => {
                 const tools = toolsInCategory(c.slug);
                 return (
-                    <section key={c.slug} id={c.slug} className="container py-20 border-t border-[#D4B896] scroll-mt-28">
+                    <section key={c.slug} id={c.slug} className="container py-12 md:py-20 border-t border-[#D4B896] scroll-mt-28">
                         <FadeUp>
-                            <div className="grid lg:grid-cols-[1fr_2fr] gap-10">
+                            <div className="grid lg:grid-cols-[1fr_2fr] gap-6 md:gap-10">
                                 <div>
                                     <Eyebrow>{c.short}</Eyebrow>
                                     <SectionHeading className="mt-5">{c.name}.</SectionHeading>
                                     <p className="mt-4 text-muted-foreground text-[17px] leading-[1.7] max-w-sm">{c.summary}</p>
                                     <Link
                                         href={categoryPath(c.slug)}
-                                        className="mt-6 inline-flex font-mono text-[11px] text-primary tracking-[0.18em] uppercase hover:text-foreground transition-colors duration-150"
+                                        className="mt-4 md:mt-6 py-2 md:py-0 inline-flex font-mono text-[11px] text-primary tracking-[0.18em] uppercase hover:text-foreground transition-colors duration-150"
                                     >
                                         All {c.short.toLowerCase()} tools →
                                     </Link>
                                 </div>
-                                <div className="grid sm:grid-cols-2 gap-6">
+                                <div className="swipe-row md:grid md:grid-cols-2 md:gap-6">
                                     {tools.map((t) => (
                                         <ToolCard key={t.slug} tool={t} showCategory={false} />
                                     ))}
@@ -103,8 +103,8 @@ export default function ToolsHub() {
             })}
 
             {/* ── Embed explainer + signup ────────────────────────────── */}
-            <section className="bg-[#1A1008] py-24">
-                <div className="container grid lg:grid-cols-2 gap-16">
+            <section className="bg-[#1A1008] py-12 md:py-24">
+                <div className="container grid lg:grid-cols-2 gap-10 md:gap-16">
                     <FadeUp>
                         <Eyebrow light>Free for your website</Eyebrow>
                         <SectionHeading light className="mt-5 mb-8">

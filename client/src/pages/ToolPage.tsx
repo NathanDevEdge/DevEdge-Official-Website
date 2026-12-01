@@ -75,7 +75,7 @@ export default function ToolPage() {
             <Navigation />
 
             {/* ── Compact hero, so the tool sits above the fold ───────── */}
-            <section className="relative bg-background overflow-hidden pt-32 pb-10">
+            <section className="relative bg-background overflow-hidden pt-28 md:pt-32 pb-10">
                 <HeroBackdrop />
                 <m.div
                     className="container relative z-10"
@@ -128,7 +128,7 @@ export default function ToolPage() {
             </section>
 
             {/* ── How it works + related ──────────────────────────────── */}
-            <section className="container py-20">
+            <section className="container py-12 md:py-20">
                 <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-16">
                     <div className={PROSE} onClick={onBodyClick}>
                         <About />
@@ -164,7 +164,7 @@ export default function ToolPage() {
 
             {/* ── FAQ ─────────────────────────────────────────────────── */}
             {tool.faqs.length > 0 && (
-                <section className="container pb-24">
+                <section className="container pb-12 md:pb-24">
                     <FadeUp>
                         <Eyebrow>Questions</Eyebrow>
                         <SectionHeading className="mt-5 mb-10">Frequently asked.</SectionHeading>
@@ -174,7 +174,7 @@ export default function ToolPage() {
             )}
 
             {/* ── Embed ───────────────────────────────────────────────── */}
-            <section id="embed" className="bg-[#1A1008] py-24 scroll-mt-20">
+            <section id="embed" className="bg-[#1A1008] py-12 md:py-24 scroll-mt-20">
                 <div className="container">
                     <FadeUp>
                         <Eyebrow light>Embed this tool</Eyebrow>
@@ -191,7 +191,7 @@ export default function ToolPage() {
 
             {/* ── Related tools ───────────────────────────────────────── */}
             {related.length > 0 && (
-                <section className="container py-24">
+                <section className="container py-12 md:py-24">
                     <FadeUp>
                         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
                             <div>

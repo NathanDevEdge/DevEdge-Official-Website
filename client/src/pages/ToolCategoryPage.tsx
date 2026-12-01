@@ -51,7 +51,7 @@ export default function ToolCategoryPage() {
                 tagline={category.intro}
             />
 
-            <section className="container py-20">
+            <section className="container py-12 md:py-20">
                 <FadeUp>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         {tools.map((t) => (
@@ -62,7 +62,7 @@ export default function ToolCategoryPage() {
                 </FadeUp>
             </section>
 
-            <section className="container pb-24">
+            <section className="container pb-12 md:pb-24">
                 <FadeUp>
                     <Eyebrow>More free tools</Eyebrow>
                     <div className="mt-6 border-t border-[#D4B896]">

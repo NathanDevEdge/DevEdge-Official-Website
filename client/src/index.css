@@ -293,3 +293,82 @@
 @media (prefers-reduced-motion: reduce) {
   .stack-rise { animation: none; }
 }
+
+/* Phones: turn a stacked list of cards into a sideways swipe row, so it takes
+   one card's height instead of the whole stack. Tablets and up keep their grid. */
+@media (max-width: 767px) {
+  .swipe-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    scroll-padding-left: 1rem;
+  }
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-row > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .swipe-row {
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    scroll-padding-left: 1.5rem;
+  }
+  .swipe-row > * {
+    flex-basis: 60%;
+  }
+}
+
+/* Phones: the small mono labels in Ember (#C97B3A) are only 2.7:1 on Parchment.
+   Use a deeper Ember for them on light backgrounds so they pass AA (4.5:1+). */
+@media (max-width: 767px) {
+  .font-mono.text-primary,
+  .font-mono .text-primary,
+  a.text-primary {
+    color: #8F521F;
+  }
+  .bg-\[\#1A1008\] .font-mono.text-primary,
+  .bg-\[\#1A1008\] .font-mono .text-primary,
+  .bg-\[\#1A1008\] a.text-primary,
+  .bg-\[\#2E1F0F\] .font-mono.text-primary,
+  footer .font-mono.text-primary,
+  footer a.text-primary {
+    color: #C97B3A;
+  }
+}
+
+/* Phones: readability floor.
+   - Form fields at 16px so iOS Safari doesn't zoom the page when one is tapped.
+   - Tiny labels (9-11px) and small body copy (13-14px) nudged up a size. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  .text-\[8px\],
+  .text-\[9px\],
+  .text-\[10px\] {
+    font-size: 11px;
+  }
+  .text-\[11px\] {
+    font-size: 12px;
+  }
+  p.text-\[13px\],
+  p.text-\[14px\],
+  li.text-\[14px\] {
+    font-size: 15px;
+  }
+}

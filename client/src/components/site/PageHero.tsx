@@ -22,7 +22,7 @@ export default function PageHero({
     compactTitle?: boolean;
 }) {
     return (
-        <section className="relative bg-background overflow-hidden pt-36 pb-20 min-h-[60vh] flex items-end">
+        <section className="relative bg-background overflow-hidden pt-28 md:pt-36 pb-12 md:pb-20 md:min-h-[60vh] flex items-end">
             <HeroBackdrop />
             <m.div
                 className="container relative z-10"

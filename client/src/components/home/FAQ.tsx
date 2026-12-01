@@ -1,7 +1,7 @@
 // Slide 08 — FAQ
 // Copy reference: COPY_PLAN.md sections 8.1 – 8.8
 // STATUS: Full implementation — polished two-column layout, functional accordion
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 import ContactModal from "@/components/ContactModal";
@@ -94,7 +94,7 @@ function AccordionItem({
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease }}
           >
-            <p className="pb-5 text-[14px] text-muted-foreground leading-relaxed">{a}</p>
+            <p className="pb-5 text-[15px] md:text-[14px] text-muted-foreground leading-relaxed">{a}</p>
           </m.div>
         )}
       </AnimatePresence>
@@ -105,12 +105,17 @@ function AccordionItem({
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0); // first open by default
 
+  // Phones: start with every answer closed so the list stays short
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 767px)").matches) setOpenIndex(null);
+  }, []);
+
   const toggle = (i: number) => setOpenIndex(openIndex === i ? null : i);
 
   return (
     <section
       id="faq"
-      className="relative scroll-mt-24 py-24 flex flex-col justify-center overflow-hidden bg-background"
+      className="relative scroll-mt-24 py-12 md:py-24 flex flex-col justify-center overflow-hidden bg-background"
     >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
@@ -118,8 +123,8 @@ export default function FAQ() {
         <div className="absolute bottom-0 left-1/4 w-[300px] h-[300px] bg-[#C97B3A]/2 blur-[120px] rounded-full" />
       </div>
 
-      <div className="container relative z-10 py-16">
-        <div className="grid lg:grid-cols-[280px_1fr] gap-16 items-start">
+      <div className="container relative z-10 md:py-16">
+        <div className="grid lg:grid-cols-[280px_1fr] gap-8 md:gap-16 items-start">
 
           {/* Left: heading + CTA */}
           <m.div
@@ -141,13 +146,15 @@ export default function FAQ() {
             >
               Straight<br />answers.
             </h2>
-            <p className="text-muted-foreground text-[13px] leading-relaxed mb-8">
+            <p className="text-muted-foreground text-[13px] leading-relaxed md:mb-8">
               Still have questions? We'd rather answer them in a real conversation.
             </p>
-            <ContactModal
+            <div className="hidden md:block">
+              <ContactModal
               buttonText="Ask us anything →"
               triggerClassName="bg-foreground text-background hover:bg-primary hover:text-[#1A1008] font-semibold px-6 h-11 rounded-none text-[13px] transition-colors duration-150"
             />
+            </div>
           </m.div>
 
           {/* Right: accordion */}
@@ -167,7 +174,7 @@ export default function FAQ() {
 
             {/* Bottom note */}
             <m.p
-              className="font-mono text-[10px] text-muted-foreground tracking-widest mt-6"
+              className="hidden md:block font-mono text-[10px] text-muted-foreground tracking-widest mt-6"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}

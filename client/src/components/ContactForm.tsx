@@ -141,7 +141,7 @@ export default function ContactForm({
   }
 
   const fieldClass =
-    "w-full h-11 px-4 bg-[#F5E6D5] border border-[#D4B896] text-[#1A1008] placeholder:text-[#A89070] font-sans text-[14px] outline-none focus:border-[#C97B3A] transition-colors duration-150 rounded-none";
+    "w-full h-11 px-4 bg-[#F5E6D5] border border-[#D4B896] text-[#1A1008] placeholder:text-[#A89070] font-sans text-[16px] md:text-[14px] outline-none focus:border-[#C97B3A] transition-colors duration-150 rounded-none";
 
   return (
     <Form {...form}>
@@ -169,7 +169,7 @@ export default function ContactForm({
         />
 
         {/* Email + Phone — side by side */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-2 gap-4">
           <FormField
             control={form.control}
             name="email"
