@@ -2,9 +2,9 @@ import { Helmet } from "react-helmet-async";
 import { useLocation } from "wouter";
 import { SITE } from "@/lib/site";
 
-const DEFAULT_TITLE = "DevEdge | Websites, Apps, CRM & Marketing for Australian Businesses";
+const DEFAULT_TITLE = "Web Developer & Digital Marketing Melbourne | DevEdge";
 const DEFAULT_DESCRIPTION =
-    "We build things that actually work. Websites, custom apps, CRM & ERP systems and marketing that brings in customers, from one team, for Australian businesses.";
+    "Melbourne web developers and digital marketers. Websites, custom apps, CRM & ERP systems and Meta and Google ads from one team, for businesses across Australia.";
 const DEFAULT_IMAGE = `${SITE.url}/og-image.jpg?v=3`;
 
 interface SEOProps {

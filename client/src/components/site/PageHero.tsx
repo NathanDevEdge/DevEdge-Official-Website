@@ -11,12 +11,15 @@ export default function PageHero({
     title,
     tagline,
     children,
+    compactTitle,
 }: {
     crumbs?: { label: string; href: string }[];
     eyebrow: string;
     title: ReactNode;
     tagline?: ReactNode;
     children?: ReactNode;
+    /** Smaller H1 for longer, keyword-led headings */
+    compactTitle?: boolean;
 }) {
     return (
         <section className="relative bg-background overflow-hidden pt-36 pb-20 min-h-[60vh] flex items-end">
@@ -42,7 +45,7 @@ export default function PageHero({
                 <Eyebrow>{eyebrow}</Eyebrow>
                 <h1
                     className="mt-6 font-display font-black text-foreground leading-[0.9] tracking-tight max-w-[900px]"
-                    style={{ fontSize: "clamp(52px, 7.5vw, 100px)" }}
+                    style={{ fontSize: compactTitle ? "clamp(40px, 5.5vw, 76px)" : "clamp(52px, 7.5vw, 100px)" }}
                 >
                     {title}
                 </h1>

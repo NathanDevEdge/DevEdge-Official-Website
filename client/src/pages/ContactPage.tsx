@@ -17,7 +17,7 @@ export default function ContactPage() {
     return (
         <div className="min-h-screen bg-background text-foreground">
             <SEO
-                title="Contact DevEdge | Start a Project"
+                title="Contact DevEdge | Web & Marketing Agency, Melbourne"
                 description="Tell us about your project. Websites, apps, CRM & ERP systems or marketing: we reply within one business day, and the first conversation is free."
                 jsonLd={breadcrumbSchema([
                     { name: "Home", path: "/" },
@@ -51,7 +51,10 @@ export default function ContactPage() {
                                 <a href={SITE.phoneHref} className="block font-display font-black text-[28px] tracking-tight hover:text-primary transition-colors duration-150">
                                     {SITE.phone}
                                 </a>
-                                <p className="text-muted-foreground text-[15px]">Monday to Friday, 9am to 5pm. Working with businesses across Australia.</p>
+                                <p className="text-muted-foreground text-[15px]">Monday to Friday, 9am to 5pm. Based in Melbourne CBD, working with businesses across Australia.</p>
+                                <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-[15px] font-semibold text-primary hover:text-primary/80 transition-colors duration-150">
+                                    Find us on Google Maps →
+                                </a>
                             </div>
                         </div>
 

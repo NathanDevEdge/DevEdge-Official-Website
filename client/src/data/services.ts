@@ -11,6 +11,8 @@ export interface Service {
   short: string;
   /** Big statement under the H1 */
   tagline: string;
+  /** Keyword-led H1 shown in the page hero */
+  heading: string;
   seoTitle: string;
   seoDescription: string;
   /** Opening paragraphs */
@@ -37,9 +39,10 @@ export const SERVICES: Service[] = [
     group: "build",
     short: "Fast, premium websites built to turn visitors into enquiries.",
     tagline: "A website that brings in work, not just one that looks nice.",
-    seoTitle: "Website Design & Development Australia | DevEdge",
+    heading: "Web design & development in Melbourne",
+    seoTitle: "Web Design & Development Melbourne | DevEdge",
     seoDescription:
-      "Fast, premium business websites for Australian businesses: designed to convert, built to rank, and connected to your CRM and tracking from day one.",
+      "Melbourne web design and development for businesses across Australia: fast, premium websites designed to convert, built to rank, and connected to your CRM and tracking from day one.",
     intro: [
       "Most small business websites look fine and do nothing. They load slowly, they don't show up on Google, and when someone does fill in the form, the lead disappears into an inbox.",
       "We build websites that do a job. Fast, clear and premium, with SEO set up from the start, tracking that tells you where every enquiry came from, and forms that drop straight into your CRM. Then we stick around to keep it running.",
@@ -75,9 +78,10 @@ export const SERVICES: Service[] = [
     group: "build",
     short: "Custom software built around how your business actually works.",
     tagline: "Software that fits your business, not the other way around.",
-    seoTitle: "Custom Software & App Development Australia | DevEdge",
+    heading: "Custom software & app developers in Melbourne",
+    seoTitle: "Custom Software & App Developer Melbourne | DevEdge",
     seoDescription:
-      "Custom web and mobile apps for Australian businesses: quoting tools, calculators, client portals, SaaS products and MVPs, built in whatever tech the job needs.",
+      "Melbourne custom software and app developers: web and mobile apps for Australian businesses, from quoting tools, calculators, client portals, SaaS products and MVPs, built in whatever tech the job needs.",
     intro: [
       "Off-the-shelf software is built for the average business. If you're not average, you end up bending your processes around someone else's product, or stitching together five tools that don't talk to each other.",
       "We build the tool you actually need: calculators and quoting systems for your website, ordering and booking flows, client portals, internal dashboards, or a full SaaS product. Web or mobile, in whatever tech the job needs, and you own all of it.",
@@ -114,9 +118,10 @@ export const SERVICES: Service[] = [
     group: "build",
     short: "Set up, fix and connect the systems your business runs on.",
     tagline: "One system that runs your business, instead of ten that half-do.",
-    seoTitle: "CRM & ERP Implementation, Integration & Automation | DevEdge",
+    heading: "CRM & ERP consultants for Zoho, HubSpot & Xero",
+    seoTitle: "CRM & ERP Consultant Melbourne | Zoho, HubSpot & Xero",
     seoDescription:
-      "CRM and ERP setup, cleanup, integration and automation for Australian businesses on Zoho, HubSpot, Xero and NetSuite, or a custom-built system when off-the-shelf doesn't fit.",
+      "Melbourne CRM and ERP consultants: setup, cleanup, integration and automation for Australian businesses on Zoho, HubSpot, Xero and NetSuite, or a custom-built system when off-the-shelf doesn't fit.",
     intro: [
       "Your CRM, inventory, quoting, purchasing and accounting should work as one system. For most businesses they don't. Data gets typed in twice, stock counts are wrong, quotes live in spreadsheets, and nobody trusts the numbers.",
       "We set up, clean up, customise, connect and automate the systems your business runs on, across Zoho, HubSpot, Xero and NetSuite. When off-the-shelf can't do what you need, we build it. We work closely with Zoho's development team, and we've built our own ERP, so we know these systems from both sides.",
@@ -154,6 +159,7 @@ export const SERVICES: Service[] = [
     group: "build",
     short: "Hosting, updates, backups and changes, handled every month.",
     tagline: "Launch is the start. We keep it running after.",
+    heading: "Website care, maintenance & managed hosting",
     seoTitle: "Website Care, Maintenance & Managed Hosting | DevEdge",
     seoDescription:
       "Monthly website care and managed hosting for Australian businesses: hosting, security updates, backups, changes each month and SEO reporting.",
@@ -188,9 +194,10 @@ export const SERVICES: Service[] = [
     group: "grow",
     short: "Meta and Google Ads, fully managed from creative to results.",
     tagline: "Ads that pay for themselves, and the proof that they do.",
-    seoTitle: "Meta Ads & Google Ads Management Australia | DevEdge",
+    heading: "Meta & Google Ads management, Melbourne",
+    seoTitle: "Meta Ads & Google Ads Agency Melbourne | DevEdge",
     seoDescription:
-      "Fully managed Meta (Facebook and Instagram) and Google Ads for Australian businesses: strategy, ad creative, landing pages, tracking and ongoing optimisation.",
+      "Melbourne Meta (Facebook and Instagram) and Google Ads management for Australian businesses: strategy, ad creative, landing pages, tracking and ongoing optimisation.",
     intro: [
       "Most businesses running ads can't answer a simple question: which ads made money? Campaigns get set up, budgets get spent, and the reporting shows clicks and impressions, not customers.",
       "We fully manage your Meta (Facebook and Instagram) and Google Ads: strategy, audiences, budgets, the ad creative itself, the landing pages people land on, and ongoing testing. Because we also build websites, tracking and CRMs, we can follow a lead from the first click to the paid invoice.",
@@ -222,9 +229,10 @@ export const SERVICES: Service[] = [
     group: "grow",
     short: "Get found on Google by the people already searching for you.",
     tagline: "Show up when your customers are searching.",
-    seoTitle: "SEO Services for Australian Businesses | DevEdge",
+    heading: "SEO services for Melbourne & Australian businesses",
+    seoTitle: "SEO Services Melbourne & Australia | DevEdge",
     seoDescription:
-      "SEO for Australian businesses: technical fixes, keyword strategy, content, Google Business Profile and local SEO, with clear monthly reporting.",
+      "SEO for Melbourne and Australian businesses: technical fixes, keyword strategy, content, Google Business Profile and local SEO, with clear monthly reporting.",
     intro: [
       "Every day, people search Google for exactly what you sell. If you're not on the first page, those customers go to someone who is.",
       "We handle SEO from both sides: the technical foundations most marketing agencies can't fix (speed, structure, indexing, structured data) and the strategy and content that earn rankings over time. Every month you get a report that shows real progress, in plain English.",
@@ -256,6 +264,7 @@ export const SERVICES: Service[] = [
     group: "grow",
     short: "Know exactly which marketing brings in customers.",
     tagline: "Know which marketing makes money.",
+    heading: "Conversion tracking, GA4 & Meta Conversions API",
     seoTitle: "Conversion Tracking, GA4 & Meta Conversions API Setup | DevEdge",
     seoDescription:
       "Conversion tracking and reporting for Australian businesses: GA4, Meta Pixel and Conversions API, Google Ads conversions, CRM attribution and dashboards.",

@@ -37,8 +37,8 @@ export default function Footer({ className }: { className?: string }) {
               We build things that actually work.
             </p>
             <p className="text-[#A89070] text-sm max-w-sm mb-8 leading-relaxed">
-              Websites, apps, business systems and marketing for Australian
-              businesses that need results.
+              Web design, custom software, business systems and marketing
+              from Melbourne, for Australian businesses that need results.
             </p>
             <div className="flex flex-col gap-2 font-mono text-[12px] tracking-wider">
               <a href={`mailto:${SITE.email}`} className="text-[#A89070] hover:text-primary transition-colors duration-150">
@@ -46,6 +46,9 @@ export default function Footer({ className }: { className?: string }) {
               </a>
               <a href={SITE.phoneHref} className="text-[#A89070] hover:text-primary transition-colors duration-150">
                 {SITE.phone}
+              </a>
+              <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-[#A89070] hover:text-primary transition-colors duration-150">
+                Melbourne CBD, VIC
               </a>
             </div>
           </div>

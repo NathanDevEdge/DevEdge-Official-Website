@@ -199,8 +199,9 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.18, ease }}
             >
-              Websites, apps, business systems and marketing for
-              Australian businesses that need results, not just deliverables.
+              Web design, custom software, business systems and marketing
+              from a Melbourne team, for Australian businesses that need
+              results, not just deliverables.
             </m.p>
 
             {/* CTAs — Copy: COPY_PLAN.md § 1.4 + 1.5 */}

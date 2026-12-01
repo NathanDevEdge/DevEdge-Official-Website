@@ -47,7 +47,8 @@ export default function ServicePage() {
             <PageHero
                 crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]}
                 eyebrow={`${GROUP_LABELS[service.group]} · ${service.name}`}
-                title={service.name}
+                title={service.heading}
+                compactTitle
                 tagline={service.tagline}
             >
                 <ContactModal
@@ -65,6 +66,9 @@ export default function ServicePage() {
                                 {p}
                             </p>
                         ))}
+                        <p className="text-muted-foreground text-[15px] leading-[1.7]">
+                            Based in Melbourne CBD, working with businesses across Melbourne, Victoria and the rest of Australia.
+                        </p>
                     </div>
                     <div className="bg-[#EDD9C0] border-l-2 border-[#C97B3A] p-8">
                         <Eyebrow className="mb-5">Sound familiar?</Eyebrow>

@@ -5,6 +5,13 @@ import type { BlogPost } from "@shared/blog";
 
 const ORG_ID = `${SITE.url}/#organization`;
 
+// Melbourne first (where the business is), then the rest of Australia
+const AREA_SERVED = [
+    { "@type": "City", name: "Melbourne" },
+    { "@type": "State", name: "Victoria" },
+    { "@type": "Country", name: "Australia" },
+];
+
 export const organizationSchema = () => ({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -18,12 +25,21 @@ export const organizationSchema = () => ({
     email: SITE.email,
     telephone: "+61490214750",
     taxID: SITE.abn ? `ABN ${SITE.abn}` : undefined,
-    areaServed: { "@type": "Country", name: "Australia" },
+    areaServed: AREA_SERVED,
     address: { "@type": "PostalAddress", addressLocality: "Melbourne", addressRegion: "VIC", addressCountry: "AU" },
+    geo: { "@type": "GeoCoordinates", latitude: -37.8136, longitude: 144.9631 },
+    openingHoursSpecification: [
+        {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "09:00",
+            closes: "17:00",
+        },
+    ],
     hasMap: SITE.mapsUrl,
     sameAs: PROFILES,
     founder: { "@type": "Person", name: "Nathan Anniss" },
-    knowsAbout: ["Web development", "Custom software", "CRM implementation", "ERP systems", "Zoho", "HubSpot", "Xero", "NetSuite", "Meta Ads", "Google Ads", "SEO", "Conversion tracking"],
+    knowsAbout: ["Web development", "Web design", "Digital marketing", "Custom software", "CRM implementation", "ERP systems", "Zoho", "HubSpot", "Xero", "NetSuite", "Meta Ads", "Google Ads", "SEO", "Conversion tracking"],
 });
 
 export const serviceSchema = (s: Service) => ({
@@ -34,7 +50,7 @@ export const serviceSchema = (s: Service) => ({
     description: s.seoDescription,
     url: `${SITE.url}/services/${s.slug}`,
     provider: { "@id": ORG_ID },
-    areaServed: { "@type": "Country", name: "Australia" },
+    areaServed: AREA_SERVED,
 });
 
 /** The /insights index: the blog itself, with a summary of every post */
