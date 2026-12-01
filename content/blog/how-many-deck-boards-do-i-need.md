@@ -97,4 +97,6 @@ Our [decking calculator](/tools/decking-calculator) does every step above as you
 
 It's free, there's no sign-up, and if you're a decking supplier or builder you can put it on your own website too.
 
+Pricing the job next? Our [markup vs margin guide](/insights/markup-vs-margin) shows why adding 30% to your costs doesn't give you a 30% margin.
+
 Building something like this for your own business, like a quote calculator that sends you the lead? That's the kind of thing we build. See our [Web & Mobile Apps](/services/web-and-mobile-apps) service.

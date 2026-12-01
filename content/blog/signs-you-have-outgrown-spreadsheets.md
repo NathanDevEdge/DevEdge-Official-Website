@@ -28,7 +28,7 @@ Almost every business we work with started on spreadsheets, and that's the right
 
 **2. One person knows how it works.** If the person who built the formulas goes on holiday and everything slows down, that's a business risk, not a spreadsheet.
 
-**3. Quoting takes too long.** Looking up supplier prices, calculating margins and copying it all into a template eats hours that should be spent selling.
+**3. Quoting takes too long.** Looking up supplier prices, calculating margins (and mixing up [markup and margin](/insights/markup-vs-margin)) and copying it all into a template eats hours that should be spent selling.
 
 **4. Leads fall through the cracks.** Enquiries live in inboxes, phones and sticky notes. Follow-ups depend on someone remembering.
 
